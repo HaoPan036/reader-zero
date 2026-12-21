@@ -1,0 +1,414 @@
+{
+  "scope": "Historical AI reading trials. One response per draft and reading scope. Each observation is a summary.",
+  "units": "Bytes of raw Markdown, including links and code.",
+  "opening": "First 12 Markdown lines. Readers described the purpose, limits, next step and voice.",
+  "full": "Whole draft. Readers applied it to a new case, separated prior knowledge from text evidence and identified details worth keeping.",
+  "cases": [
+    {
+      "project": "ripgrep",
+      "brief": "Improve",
+      "source": "https://github.com/BurntSushi/ripgrep/blob/669cb4c755db20b26c3af3d923c042ae224c7496/README.md",
+      "original_bytes": 21517,
+      "full_reading_task": "Find a literal v2.0 in hidden and ignored files without matching v2X0. Explain why heavy match traffic narrows speed differences.",
+      "drafts": [
+        {
+          "stage": "Before",
+          "bytes": 22047,
+          "unchanged_from_original": false,
+          "responses": [
+            {
+              "id": 34,
+              "scope": "full",
+              "observation": "Used -uu -F for the three literal matches. Identified the wildcard meaning of the dot as prior knowledge. At high match rates, processing results dominates."
+            },
+            {
+              "id": 59,
+              "scope": "opening",
+              "observation": "Could start with a literal search using -F. Could not explain -n or predict the output format."
+            }
+          ]
+        },
+        {
+          "stage": "After",
+          "bytes": 21855,
+          "unchanged_from_original": false,
+          "responses": [
+            {
+              "id": 17,
+              "scope": "full",
+              "observation": "Found the same three files using -uu and an escaped dot. Supplied the escape syntax from regex knowledge. Picked the invitation to bring log messages back."
+            },
+            {
+              "id": 81,
+              "scope": "opening",
+              "observation": "Named ignore rules and hidden files as default exclusions. Could bring ignored logs back with -u but lacked installation steps."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "project": "micrograd",
+      "brief": "Improve",
+      "source": "https://github.com/karpathy/micrograd/blob/7bc720e951fe422b8f8814aa5aa1b64121d26b4c/README.md",
+      "original_bytes": 3009,
+      "full_reading_task": "Predict the value and derivative of x*x + 3*x at 2 and -1. Compare x*x with x*b for distinct objects both set to 2.",
+      "drafts": [
+        {
+          "stage": "Before",
+          "bytes": 2931,
+          "unchanged_from_original": false,
+          "responses": [
+            {
+              "id": 75,
+              "scope": "full",
+              "observation": "Predicted derivatives 4 and 2 for the two products using calculus. Chose a fresh graph because the draft left gradient reset behavior open."
+            },
+            {
+              "id": 36,
+              "scope": "opening",
+              "observation": "Recognized the scalar operations and the puppy joke. Found the install command and demo, but no Python version."
+            }
+          ]
+        },
+        {
+          "stage": "After",
+          "bytes": 3162,
+          "unchanged_from_original": false,
+          "responses": [
+            {
+              "id": 23,
+              "scope": "full",
+              "observation": "Cited a*b+a to explain how gradients add along two paths. Noticed that replacing a term by a constant kept the output at 8 while the gradient fell from 4 to 3."
+            },
+            {
+              "id": 91,
+              "scope": "opening",
+              "observation": "Connected scalar arithmetic to the cost of creating many Python objects. Recognized the puppy joke and located the classification demo."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "project": "p-limit",
+      "brief": "Improve",
+      "source": "https://github.com/sindresorhus/p-limit/blob/a8a6fbec4e0e866d6d779b10889bb4f5567e70eb/readme.md",
+      "original_bytes": 5418,
+      "full_reading_task": "Share one concurrency cap across two batches. Explain what happens to work already started and to callers waiting when the queue is cleared.",
+      "drafts": [
+        {
+          "stage": "Before",
+          "bytes": 5826,
+          "unchanged_from_original": false,
+          "responses": [
+            {
+              "id": 52,
+              "scope": "full",
+              "observation": "Shared a single limiter. Explained why discarded jobs can leave the caller waiting. Picked the one-number change that swaps running and queued counts."
+            },
+            {
+              "id": 94,
+              "scope": "opening",
+              "observation": "Identified the runtimes and install command. Could not set the concurrency cap from the opening."
+            }
+          ]
+        },
+        {
+          "stage": "After",
+          "bytes": 6167,
+          "unchanged_from_original": false,
+          "responses": [
+            {
+              "id": 48,
+              "scope": "full",
+              "observation": "Distinguished two concurrent requests from two requests per second. Explained why clearing the queue can stall the caller and why wrapping an already started request is too late."
+            },
+            {
+              "id": 21,
+              "scope": "opening",
+              "observation": "Knew what kinds of functions qualify and how to install the package. Still lacked the syntax for setting a cap."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "project": "world-cities",
+      "brief": "Improve",
+      "source": "https://github.com/datasets/world-cities/blob/5fc1b642bd00762ff72e2b134fa7bfb265fb0519/README.md",
+      "original_bytes": 7049,
+      "full_reading_task": "Distinguish same-name records in Pennsylvania and Bahia. Interpret absent rows, missing population data and blank Wikidata fields.",
+      "drafts": [
+        {
+          "stage": "Before",
+          "bytes": 7092,
+          "unchanged_from_original": false,
+          "responses": [
+            {
+              "id": 47,
+              "scope": "full",
+              "observation": "Chose geonameid as the key. Pointed to two Vincent records that even shared a Wikidata ID. Recognized why a municipal ID can leave a match blank."
+            },
+            {
+              "id": 39,
+              "scope": "opening",
+              "observation": "Found the CSV and schema. Explained why a capital can qualify below the usual population threshold."
+            }
+          ]
+        },
+        {
+          "stage": "After",
+          "bytes": 7049,
+          "unchanged_from_original": true,
+          "responses": [
+            {
+              "id": 63,
+              "scope": "full",
+              "observation": "Used geonameid to distinguish matches. Contrasted an empty Wikidata field with a link to a secondary item. A populated field can also mislead."
+            },
+            {
+              "id": 84,
+              "scope": "opening",
+              "observation": "Recognized the capital exception but described each row as one city. That assumption can lead to double counting."
+            }
+          ]
+        },
+        {
+          "stage": "Follow-up",
+          "bytes": 7402,
+          "unchanged_from_original": false,
+          "responses": [
+            {
+              "id": 28,
+              "scope": "full",
+              "observation": "Used geonameid as the record key. Pointed out that counting both rows for Köpenick would count one place twice."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "project": "pretty-bytes",
+      "brief": "Improve",
+      "source": "https://github.com/sindresorhus/pretty-bytes/blob/a35ed21bb4169c0bf40942ffa2987a06b8cd2854/readme.md",
+      "original_bytes": 6977,
+      "full_reading_task": "Format 1024 in decimal and binary units. Reconcile spacing options and the rounding of 1005 and 1125.",
+      "drafts": [
+        {
+          "stage": "Before",
+          "bytes": 6977,
+          "unchanged_from_original": true,
+          "responses": [
+            {
+              "id": 66,
+              "scope": "full",
+              "observation": "Derived 1.02 kB from the defaults and found 1 KiB in the example. Traced opposite rounding directions for 1005 and 1125 to floating-point representation."
+            }
+          ]
+        },
+        {
+          "stage": "After",
+          "bytes": 6977,
+          "unchanged_from_original": true,
+          "responses": [
+            {
+              "id": 56,
+              "scope": "full",
+              "observation": "Explained why disabling spaces overrides the nonbreaking-space option. Chose the same pair of apparent rounding ties and explained the different stored values."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "project": "escape-string-regexp",
+      "brief": "Improve",
+      "source": "https://github.com/sindresorhus/escape-string-regexp/blob/a7f7dabaf336bda98d2166848af15d9168b10bcf/readme.md",
+      "original_bytes": 1155,
+      "full_reading_task": "Match the literal price $5.00? and give an example where an adjacent escape changes the match.",
+      "drafts": [
+        {
+          "stage": "Before",
+          "bytes": 1155,
+          "unchanged_from_original": true,
+          "responses": [
+            {
+              "id": 61,
+              "scope": "full",
+              "observation": "Matched the price inside a sentence. Showed how A after a regex control escape becomes a control character. Picked the unicorn example for its two punctuation marks."
+            }
+          ]
+        },
+        {
+          "stage": "After",
+          "bytes": 1155,
+          "unchanged_from_original": true,
+          "responses": [
+            {
+              "id": 73,
+              "scope": "full",
+              "observation": "Anchored the price to match the whole string and gave the same control-character counterexample. Noticed the unicorn survived escaping unchanged."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "project": "hyperfine",
+      "brief": "Improve",
+      "source": "https://github.com/sharkdp/hyperfine/blob/c5161524980522320c7d3425e714cc0965a869a5/README.md",
+      "original_bytes": 17214,
+      "full_reading_task": "Compare two sleep commands with warmups. Account for a pipe and decide when eight CPU seconds in two elapsed seconds makes sense.",
+      "drafts": [
+        {
+          "stage": "Before",
+          "bytes": 17012,
+          "unchanged_from_original": false,
+          "responses": [
+            {
+              "id": 68,
+              "scope": "full",
+              "observation": "Added shell mode for a pipeline. Explained how four busy cores could account for eight CPU seconds and why simple sleep calls would need investigation."
+            }
+          ]
+        },
+        {
+          "stage": "After",
+          "bytes": 17402,
+          "unchanged_from_original": false,
+          "responses": [
+            {
+              "id": 35,
+              "scope": "full",
+              "observation": "Specified two warmups and five runs. Distinguished CPU time across threads from time spent asleep. Picked the ending that connects the name to the unit of time."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "project": "MarkupSafe",
+      "brief": "Improve",
+      "source": "https://github.com/pallets/markupsafe/blob/4e111271b1494995708a9e878a10829b5e10c7ba/README.md",
+      "original_bytes": 1695,
+      "full_reading_task": "Format a name containing an ampersand in a trusted HTML template. Explain escaping and letter case.",
+      "drafts": [
+        {
+          "stage": "Before",
+          "bytes": 1688,
+          "unchanged_from_original": false,
+          "responses": [
+            {
+              "id": 19,
+              "scope": "full",
+              "observation": "Used ordinary text for the name and inferred the ampersand encoding. Chose the identical outputs that show why another escape call cannot undo misplaced trust."
+            }
+          ]
+        },
+        {
+          "stage": "After",
+          "bytes": 1782,
+          "unchanged_from_original": false,
+          "responses": [
+            {
+              "id": 27,
+              "scope": "full",
+              "observation": "Kept template tags intact and preserved case. Flagged the ampersand encoding as an inference. Picked the same pair of unchanged outputs."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "project": "micrograd",
+      "brief": "Shorten",
+      "source": "https://github.com/karpathy/micrograd/blob/7bc720e951fe422b8f8814aa5aa1b64121d26b4c/README.md",
+      "original_bytes": 3009,
+      "full_reading_task": "Predict the value and derivative of x*x + 3*x at 2 and -1. Compare x*x with x*b for distinct objects both set to 2.",
+      "drafts": [
+        {
+          "stage": "Before",
+          "bytes": 2069,
+          "unchanged_from_original": false,
+          "responses": [
+            {
+              "id": 62,
+              "scope": "full",
+              "observation": "Traced the square’s derivative of 4 to two contributions in the code. Used calculus for the independent factor, which gives 2. Chose the two += operations."
+            }
+          ]
+        },
+        {
+          "stage": "After",
+          "bytes": 2309,
+          "unchanged_from_original": false,
+          "responses": [
+            {
+              "id": 49,
+              "scope": "full",
+              "observation": "Distinguished the same two derivatives. Liked tracing an example gradient of 4 back to 3 from multiplication and 1 from addition."
+            }
+          ]
+        },
+        {
+          "stage": "Follow-up",
+          "bytes": 2208,
+          "unchanged_from_original": false,
+          "responses": [
+            {
+              "id": 43,
+              "scope": "full",
+              "observation": "Explained the two contributions to the derivative of a square. The new line about cancellation prompted a second look at the nonzero gradients behind a zero result."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "project": "First Line",
+      "brief": "Shorten",
+      "source": null,
+      "original_bytes": 1267,
+      "full_reading_task": "Extract a title without changing a note. Predict the result when a date comes first, the next line changes, or the input contains only spaces.",
+      "drafts": [
+        {
+          "stage": "Before",
+          "bytes": 770,
+          "unchanged_from_original": false,
+          "responses": [
+            {
+              "id": 87,
+              "scope": "full",
+              "observation": "Predicted that the date wins and the next line goes unread. Suggested editing a copy. Picked the joke about fourteen notes named Tuesday."
+            }
+          ]
+        },
+        {
+          "stage": "After",
+          "bytes": 883,
+          "unchanged_from_original": false,
+          "responses": [
+            {
+              "id": 22,
+              "scope": "full",
+              "observation": "Distinguished a blank date line from an entirely blank note. Explained why changing the later title has no effect and picked the Tuesday joke."
+            }
+          ]
+        },
+        {
+          "stage": "Follow-up",
+          "bytes": 874,
+          "unchanged_from_original": false,
+          "responses": [
+            {
+              "id": 78,
+              "scope": "full",
+              "observation": "Predicted that the first nonblank line wins, interior spaces survive and a blank file emits nothing. Picked the same Tuesday joke."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
