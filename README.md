@@ -2,13 +2,13 @@
 
 [简体中文](README.zh-CN.md) · [Quick start](#quick-start) · [Reader trials](evidence/README.md) · [Skill](skills/reader-zero/SKILL.md)
 
-**A working command can hide a gap in your README.**
+**Reader Zero is a skill for Codex and Claude Code that finds the steps your README leaves newcomers to guess.**
 
-Reader Zero is a README editing skill for **Codex and Claude Code**. Ask your agent to pick a new input for an example, or supply one yourself. For an independent test, a fresh reader (another agent or a person) gets only the README and the task. They predict the steps and result. Your agent checks both in a clean copy.
+Give a fresh AI reader just your README. Hear what they think your project does and whether they’d use it. To find a missing step, give them a new example and ask how they’d handle it. Your agent checks their steps in a clean copy.
 
-In [one ripgrep trial](evidence/README.md), two AI readers found the same three files containing `v2.0`. One draft taught the reader to use `-F` for a literal match. The other reader already knew to write `v2\.0` to avoid matching `v2X0`. Both commands worked.
+[We asked two AI readers to find files containing `v2.0`](evidence/README.md). Both found the right files. Their explanations showed why. One draft taught its reader to use `-F` for a literal search. The other reader already knew to escape the dot in `v2\.0`.
 
-Ask both readers **“Which line told you to do that, and what did you work out yourself?”**
+A newcomer following the second draft could search for `v2.0` in ripgrep and get files containing `v2X0` too.
 
 ## Quick start
 
@@ -31,20 +31,19 @@ npx skills add HaoPan036/reader-zero --skill reader-zero -a claude-code
 Start a new session in that project. Paste this into Codex. In Claude Code, replace `$reader-zero` with `/reader-zero`.
 
 ```text
-$reader-zero Run an independent test. Give a separate reader only the README and a task
-with a new input. Ask for their steps, expected result and evidence from the text.
-Show me their task and answer. Verify safe steps in a temporary copy.
-Flag anything you can't verify.
-Suggest the smallest fix, if needed. Leave my project unchanged.
+$reader-zero Run an independent reader test. Show the reader’s own words separately
+from your suggestions. Leave my files unchanged.
 ```
 
-For a quick review, try `$reader-zero Where would a newcomer get stuck? Suggest a fix without editing the README.` You can ask in English or Chinese. The [instructions](skills/reader-zero/SKILL.md) are in Chinese. Only the optional sampling script needs Python 3.
+To check the instructions, follow up with “Give the reader a new input. Ask for their steps and expected result, then verify safe steps in a temporary copy.” Pick the input yourself or let your agent choose.
+
+You can ask in English or Chinese. The [instructions](skills/reader-zero/SKILL.md) are in Chinese. Only the optional sampling script needs Python 3.
 
 ## Can I run an independent test in one chat?
 
 Ask your agent to start a subagent without your chat history. Inspect the assignment and reply in [Codex CLI](https://developers.openai.com/codex/subagents/) via `/subagents` or in the [Claude Code subagent transcript](https://code.claude.com/docs/en/sub-agents). If you can’t tell what context the reader inherited, use a fresh reader.
 
-If the same agent plays both roles, the report should say **self-review**. For an independent answer, give a colleague or a clean chat outside the project just the shareable README and the task. Bring the prediction back to compare with the actual result. [Test method](skills/reader-zero/references/reader-test.md)
+If the same agent plays both roles, label the result **self-review**. You can also give a colleague or a clean chat just the shareable README. Ask the [two questions](skills/reader-zero/references/reader-test.md) one at a time and bring their answers back.
 
 ## Where it fits
 

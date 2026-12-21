@@ -1,6 +1,6 @@
 ---
 name: reader-zero
-description: 撰写、优化、精简、审阅或独立试读项目 README。保留作者口吻和读者理解取舍所需的解释，判断何时原样保留、局部修改或重写。把设计哲学写进首页，支持参考 GitHub Trending。Write, edit or review project READMEs. Test with a fresh reader, preserve the author’s voice, and decide when to leave a page alone.
+description: 撰写、优化、精简、审阅或无引导盲测项目 README。保留作者口吻和读者理解取舍所需的解释，判断何时原样保留、局部修改或重写。把设计哲学写进首页，支持参考 GitHub Trending。Write, edit or review project READMEs. Run a blind first read, preserve the author’s voice, and decide when to leave a page alone.
 ---
 
 # Reader Zero
@@ -49,7 +49,7 @@ description: 撰写、优化、精简、审阅或独立试读项目 README。保
 
 ## 找出值得读下去的那一刻
 
-需要动开头时，对照作者原话、实现、测试和读者能拿到的版本。找一个具体的人正在做的一件事。哪一步看似成功，下一刻却让人失望？什么细节会让他选这个项目？
+需要动开头时，对照作者原话、实现、测试和读者能拿到的版本。单读第一句话。它要靠后面的例子才能听懂吗？试着把正文里讲得最明白的那句放到前面。原稿有个好故事，能让读者认出自己的处境，也可以让故事先讲。
 
 如果错过时机就无法补救，紧跟承诺写清今天还能做什么、以后谁得提前做哪一步。别让读者跑完演示才知道。
 
@@ -77,7 +77,7 @@ description: 撰写、优化、精简、审阅或独立试读项目 README。保
 
 `$reader-zero 做一次独立读者测试`
 
-按[试读方法](references/reader-test.md)让没参与编写的读者只看分配的文档。把能复述什么、会怎么做、实际能否完成分开报告。
+按[试读方法](references/reader-test.md)默认做无引导盲测。新读者只看一个版本，先问「你看到了什么？」保存原话，再问「你会用它吗？为什么？」作者关心的功能、对手、测试任务都留到这两次回答之后。分开报告第一印象、使用意愿和实际验证。没有独立读者就标为自查。
 
 ## 交付前走一遍
 

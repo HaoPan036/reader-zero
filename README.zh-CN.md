@@ -2,13 +2,13 @@
 
 [English](README.md) · [试一次](#试一次) · [试读记录](evidence/README.md) · [技能原文](skills/reader-zero/SKILL.md)
 
-**命令跑通了，说明里缺的那句话反而更难发现了。**
+**Reader Zero 是给 Codex 和 Claude Code 用的技能，帮你找出 README 里新手只能靠猜的步骤。**
 
-Reader Zero 是给 **Codex 和 Claude Code** 用的 README 编辑技能。你可以指定一份新输入，也可以让助手挑。独立试读时，新读者（另一位助手或真人）只看 README 和题目，写下步骤和预期结果。你的编程助手再用项目副本验证。
+先让一个没看过你项目的 AI 只读 README，听听它以为这个项目能做什么、愿不愿意用。想知道哪里没写清楚，再让它换个例子，说说自己会怎么做。你的助手负责在副本里验证。
 
-[一次 ripgrep 试读](evidence/README.md)里，两位 AI 读者都找齐了包含 `v2.0` 的三个文件。一份稿子教了读者用 `-F` 按原文搜索。读另一份稿子的人本来就知道用 `v2\.0` 避开 `v2X0`。两条命令都跑通了。
+[我们试过让两位 AI 读者找出写有 `v2.0` 的文件](evidence/README.md)。两位都找对了。对照他们写下的理由才发现，一位从文档里学会了用 `-F` 按原文搜索，另一位自己知道要写成 `v2\.0`。
 
-差别要多问一句才看得出来。**「哪句话告诉你要这样做？哪一步是你本来就会的？」**
+如果你第一次用 ripgrep，照着后一份说明直接搜 `v2.0`，连 `v2X0` 也会被找出来。
 
 ## 试一次
 
@@ -31,19 +31,18 @@ npx skills add HaoPan036/reader-zero --skill reader-zero -a claude-code
 在这个项目里新开会话。用 Codex 可以直接粘贴下面这段话，用 Claude Code 就把开头的 `$reader-zero` 换成 `/reader-zero`。
 
 ```text
-$reader-zero 做一次独立读者测试。只给新读者看 README 和一道换了输入的题。
-请他写下步骤、预期结果和原文依据。把题目和回答给我看。
-在临时副本里验证安全的步骤，标明哪些结果没法核实。
-有问题就给出最小改法，别改我的项目。
+$reader-zero 做一次独立读者测试。把读者的原话和你的建议分开，先别改文件。
 ```
 
-只想快速审阅，可以用 `$reader-zero 第一次来的人会卡在哪一步？给出改法，先别改文件。` [技能说明](skills/reader-zero/SKILL.md)用中文写成，中英文都能提问。只有可选的取样脚本需要 Python 3。
+还想验证用法，可以接着说「换个输入，请读者写下步骤和预期结果，再在临时副本里验证安全的操作。」你可以自己给出输入，也可以让助手挑。
+
+[技能说明](skills/reader-zero/SKILL.md)用中文写成，中英文都能提问。只有可选的取样脚本需要 Python 3。
 
 ## 只有一个对话窗口，也能独立试读吗？
 
 可以请助手另开一个不带当前对话记录的子会话。在 [Codex CLI](https://developers.openai.com/codex/subagents/) 里用 `/subagents` 打开子会话，或查看 [Claude Code 的子会话记录](https://code.claude.com/docs/en/sub-agents)，核对读者收到了什么、怎么回答。无法确认读者事先看过哪些材料时，就换个读者。
 
-同一个助手分饰两角，报告应标明**自查**。想拿到独立答案，可以把允许分享的 README 和题目交给同事，或放进一个没有项目背景的新对话，再把预测带回原会话，与实测结果对照。[试读方法](skills/reader-zero/references/reader-test.md)
+同一个助手分饰两角，报告应标明**自查**。也可以把允许分享的 README 单独交给同事或一个新对话。按顺序问完[这两个问题](skills/reader-zero/references/reader-test.md)，再把原话带回给助手。
 
 ## 已经有写 README 的技能了，还用得上吗？
 
