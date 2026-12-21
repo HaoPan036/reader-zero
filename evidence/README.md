@@ -4,6 +4,8 @@ Two readers predicted the same three matches for a ripgrep search. Reader 34 use
 
 These **31 independent AI responses** come from earlier trials that informed Reader Zero. They cover 16 full drafts and eight openings in the main comparison, four drafts explicitly edited for brevity and three follow-ups. They tell us what readers of those drafts could explain. They do not measure the performance of the public release.
 
+For the separate test of our own English and Chinese homepages, see [Could a new reader use Reader Zero?](homepage.md)
+
 ## Eight projects, one editing brief
 
 Writers started with the same pinned README and project materials for each pair. The brief asked them to help a newcomer understand the tradeoffs and try the project while keeping the author's voice. **Before** is an archived edit. **After** is a fresh edit under revised guidance. **Original** is the upstream file.
