@@ -4,7 +4,7 @@
 
 **命令跑通了，说明里缺的那句话反而更难发现了。**
 
-Reader Zero 是给 **Codex 和 Claude Code** 用的 README 编辑技能。独立试读时，新读者（另一位助手或真人）只看文稿和一道换了输入的题，写下步骤和预期结果。你的编程助手再用项目副本验证。
+Reader Zero 是给 **Codex 和 Claude Code** 用的 README 编辑技能。你可以指定一份新输入，也可以让助手挑。独立试读时，新读者（另一位助手或真人）只看 README 和题目，写下步骤和预期结果。你的编程助手再用项目副本验证。
 
 [一次 ripgrep 试读](evidence/README.md)里，两位 AI 读者都找齐了包含 `v2.0` 的三个文件。一份稿子教了读者用 `-F` 按原文搜索。读另一份稿子的人本来就知道用 `v2\.0` 避开 `v2X0`。两条命令都跑通了。
 
@@ -33,14 +33,15 @@ npx skills add HaoPan036/reader-zero --skill reader-zero -a claude-code
 ```text
 $reader-zero 做一次独立读者测试。只给新读者看 README 和一道换了输入的题。
 请他写下步骤、预期结果和原文依据。把题目和回答给我看。
-在临时副本里验证安全的步骤。有问题就给出最小改法，别改我的项目。
+在临时副本里验证安全的步骤，标明哪些结果没法核实。
+有问题就给出最小改法，别改我的项目。
 ```
 
 只想快速审阅，可以用 `$reader-zero 第一次来的人会卡在哪一步？给出改法，先别改文件。` [技能说明](skills/reader-zero/SKILL.md)用中文写成，中英文都能提问。只有可选的取样脚本需要 Python 3。
 
 ## 只有一个对话窗口，也能独立试读吗？
 
-可以请助手另开一个不带当前对话记录的子会话。打开 [Codex 的子会话](https://developers.openai.com/codex/subagents/)或 [Claude Code 的子会话记录](https://code.claude.com/docs/en/sub-agents)，看看读者收到了什么、怎么回答。要是他提前看过源码或改稿意见，就得换个读者。
+可以请助手另开一个不带当前对话记录的子会话。在 [Codex CLI](https://developers.openai.com/codex/subagents/) 里用 `/subagents` 打开子会话，或查看 [Claude Code 的子会话记录](https://code.claude.com/docs/en/sub-agents)，核对读者收到了什么、怎么回答。无法确认读者事先看过哪些材料时，就换个读者。
 
 同一个助手分饰两角，报告应标明**自查**。想拿到独立答案，可以把允许分享的 README 和题目交给同事，或放进一个没有项目背景的新对话，再把预测带回原会话，与实测结果对照。[试读方法](skills/reader-zero/references/reader-test.md)
 
