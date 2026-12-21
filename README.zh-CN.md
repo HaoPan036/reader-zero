@@ -4,11 +4,13 @@
 
 **Reader Zero 是给 Codex 和 Claude Code 用的技能，帮你找出 README 里新手只能靠猜的步骤。**
 
-先让一个没看过你项目的 AI 只读 README，听听它以为这个项目能做什么、愿不愿意用。想知道哪里没写清楚，再让它换个例子，说说自己会怎么做。你的助手负责在副本里验证。
+你的助手会另找一个没看过项目的 AI，只给它看 README。先不给任务，听它说看懂了什么。记下原话，再问它愿不愿意用、为什么。
 
-[我们试过让两位 AI 读者找出写有 `v2.0` 的文件](evidence/README.md)。两位都找对了。对照他们写下的理由才发现，一位从文档里学会了用 `-F` 按原文搜索，另一位自己知道要写成 `v2\.0`。
+[有位 AI 读者看完一份城市数据集的介绍](evidence/README.md)，以为一行就是一座城市。照这个理解去数，柏林的 Köpenick 会被算两次。
 
-如果你第一次用 ripgrep，照着后一份说明直接搜 `v2.0`，连 `v2X0` 也会被找出来。
+Reader Zero 把读者的原话和修改建议分开给你看。比如，这里可以在表格旁加一句提醒。
+
+> 每行是一条 GeoNames 记录。同一个地方可能有多条记录，直接数行会多算。
 
 ## 试一次
 
@@ -34,9 +36,20 @@ npx skills add HaoPan036/reader-zero --skill reader-zero -a claude-code
 $reader-zero 做一次独立读者测试。把读者的原话和你的建议分开，先别改文件。
 ```
 
-还想验证用法，可以接着说「换个输入，请读者写下步骤和预期结果，再在临时副本里验证安全的操作。」你可以自己给出输入，也可以让助手挑。
-
 [技能说明](skills/reader-zero/SKILL.md)用中文写成，中英文都能提问。只有可选的取样脚本需要 Python 3。
+
+## 想知道新手照着做会怎样？
+
+试读结束后，可以接着问。你也可以自己指定要试的例子。
+
+```text
+换个输入，请读者写下操作步骤。每一步是 README 教的，还是自己本来就会的？
+在临时副本里验证安全的步骤，告诉我结果。
+```
+
+[两位 AI 读者用 ripgrep 搜 `v2.0`](evidence/README.md)，都找对了三个文件。一位从文档里学会了加 `-F`，另一位自己知道要写成 `v2\.0`。如果直接搜 `v2.0`，连 `v2X0` 也会被找出来。
+
+可以给示例加一句说明。**要原样搜索 `v2.0`，用 `rg -F 'v2.0'`。否则，点号会匹配任意单个字符。**
 
 ## 只有一个对话窗口，也能独立试读吗？
 
@@ -46,7 +59,7 @@ $reader-zero 做一次独立读者测试。把读者的原话和你的建议分�
 
 ## 已经有写 README 的技能了，还用得上吗？
 
-[better-readme](https://github.com/tommy0103/better-readme-skill) 会检查从介绍用途到动手试用的顺序。[PerfectREADME](https://github.com/huazilab/PerfectREADME) 会从一份新下载的代码开始，走通首次使用。示例已经跑通，想知道新人换个输入还能不能做对，就用 Reader Zero。
+[better-readme](https://github.com/tommy0103/better-readme-skill) 会检查从介绍用途到动手试用的顺序。[PerfectREADME](https://github.com/huazilab/PerfectREADME) 会从一份新下载的代码开始，走通首次使用。想知道新人第一眼看懂了什么，或换个输入后还会不会做，可以用 Reader Zero。
 
 ## 设计哲学
 
@@ -56,10 +69,10 @@ $reader-zero 做一次独立读者测试。把读者的原话和你的建议分�
 
 **这个玩笑值得留。** 习惯把日期写在标题前面的人，读到「星期二」就知道要出什么事了。三位 AI 读者各看一稿，最想留下的都是这两句。
 
-**知道哪一句会误导，就改那一处。** 有位读者看完开头，记住了「一座城市一行」。补进一个能亲手筛选的例子后，另一位读者能解释为什么直接数行会把柏林的 Köpenick 算两遍。这次修改多用了 353 字节。
+**只改容易误解的地方。** 城市数据集的试写稿多用了 353 字节，给了读者一个能自己筛选的例子。复测时，新读者能指着两条记录解释为什么不能直接数行。
 
 **整篇把人带错了方向，再重写。** 作者为什么选这条路，读者要付出什么代价，写在他做决定的地方。想换个角度试写，可以用 `$reader-zero 参考 GitHub Trending 重写首页`。
 
-[查看八个开源项目和一个合成示例的 31 份 AI 试读记录](evidence/README.md)，或直接比较[原稿](examples/first-line/README.md)、[第一稿](examples/first-line/before.md)、[第二稿](examples/first-line/after.md)和[复测稿](examples/first-line/follow-up.md)。八个项目的第二轮优化稿的总字节数增加了 1.3%。这些历史试读无法说明真人偏好。
+[这页的中英文盲测记录](evidence/blind.md) · [查看八个开源项目和一个合成示例的 31 份 AI 试读记录](evidence/README.md)，或直接比较[原稿](examples/first-line/README.md)、[第一稿](examples/first-line/before.md)、[第二稿](examples/first-line/after.md)和[复测稿](examples/first-line/follow-up.md)。八个项目的第二轮优化稿的总字节数增加了 1.3%。这些历史试读无法说明真人偏好。
 
 [MIT 许可证](LICENSE)

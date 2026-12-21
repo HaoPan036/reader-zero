@@ -1,5 +1,7 @@
 # Could a new reader use Reader Zero?
 
+These earlier trials gave readers specific tasks. See [the separate blind comparison](blind.md) for first impressions and stated interest.
+
 Both early readers who saw only the opening remembered the fourteen notes called Tuesday. Neither could tell us who would test the README. We kept the joke in the editing section and opened with two people who found the same files for different reasons.
 
 In the final round, both opening readers could explain why a successful command might still reveal a missing instruction. Both wanted to know whether they had to recruit someone. The full page explains how to ask for a separate reader and when to call the result a self-review.

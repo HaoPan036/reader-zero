@@ -4,11 +4,13 @@
 
 **Reader Zero is a skill for Codex and Claude Code that finds the steps your README leaves newcomers to guess.**
 
-Give a fresh AI reader just your README. Hear what they think your project does and whether they’d use it. To find a missing step, give them a new example and ask how they’d handle it. Your agent checks their steps in a clean copy.
+Your agent gives a fresh AI reader just the README, with no task or background. It saves the reader’s first impression before asking whether they’d use the project and why.
 
-[We asked two AI readers to find files containing `v2.0`](evidence/README.md). Both found the right files. Their explanations showed why. One draft taught its reader to use `-F` for a literal search. The other reader already knew to escape the dot in `v2\.0`.
+[One AI reader skimmed the introduction to a dataset of cities](evidence/README.md) and thought each row was a city. Counting rows would count Köpenick in Berlin twice.
 
-A newcomer following the second draft could search for `v2.0` in ripgrep and get files containing `v2X0` too.
+Reader Zero shows you the reader’s words separately from its suggested edits. Here’s a note you could add above that table.
+
+> Each row is a GeoNames record. One place can have several records, so counting rows can overstate the number of places.
 
 ## Quick start
 
@@ -35,9 +37,21 @@ $reader-zero Run an independent reader test. Show the reader’s own words separ
 from your suggestions. Leave my files unchanged.
 ```
 
-To check the instructions, follow up with “Give the reader a new input. Ask for their steps and expected result, then verify safe steps in a temporary copy.” Pick the input yourself or let your agent choose.
-
 You can ask in English or Chinese. The [instructions](skills/reader-zero/SKILL.md) are in Chinese. Only the optional sampling script needs Python 3.
+
+## Could a newcomer follow the instructions?
+
+After the first read, try this follow-up. You can also supply your own example.
+
+```text
+Give the reader a new input. Ask which steps they learned from the README
+and which they already knew. Check the safe steps in a temporary copy
+and tell me what happened.
+```
+
+[Two AI readers used ripgrep to find `v2.0`](evidence/README.md). Both identified the right three files. One draft taught its reader to use `-F`. The other reader already knew to escape the dot in `v2\.0`. A newcomer searching for `v2.0` could get files containing `v2X0` too.
+
+One sentence next to the example would help. **Use `rg -F 'v2.0'` to search for the exact text, since a dot normally matches any single character.**
 
 ## Can I run an independent test in one chat?
 
@@ -47,7 +61,7 @@ If the same agent plays both roles, label the result **self-review**. You can al
 
 ## Where it fits
 
-[better-readme](https://github.com/tommy0103/better-readme-skill) audits how a page leads readers from purpose to usage. [PerfectREADME](https://github.com/huazilab/PerfectREADME) walks through a first result from a fresh checkout. Use Reader Zero when the example works and you want to know whether a newcomer can adapt it.
+[better-readme](https://github.com/tommy0103/better-readme-skill) audits how a page leads readers from purpose to usage. [PerfectREADME](https://github.com/huazilab/PerfectREADME) walks through a first result from a fresh checkout. Use Reader Zero to hear what a newcomer takes away from the page or check how they’d adapt the example.
 
 ## What should survive an edit?
 
@@ -57,10 +71,10 @@ If the same agent plays both roles, label the result **self-review**. You can al
 
 **Keep the joke.** If you put dates above your titles, you just learned why the script will disappoint you. All three AI readers wanted that line to stay.
 
-**Patch one passage** when it causes a specific mistake. One reader took “one row per city” literally. After an edit, a new reader could explain why counting rows would count Köpenick twice. The correction cost 353 bytes.
+**Patch one passage** when it causes a specific mistake. The edit to the cities guide added 353 bytes, including an example readers could filter themselves. A new reader could point to the two records for Köpenick and explain the double count.
 
 **Rewrite** when the page leads people to the wrong task. Show the design trade-off where the reader has to choose. For inspiration, try `$reader-zero Use today's top GitHub Trending README to rethink my opening.`
 
-[Explore 31 AI reader observations across eight projects and a synthetic example](evidence/README.md) or compare the [original](examples/first-line/README.md), [first edit](examples/first-line/before.md), [second edit](examples/first-line/after.md) and [follow-up](examples/first-line/follow-up.md). The second round added 1.3% in bytes across the eight projects. Human preference remains untested.
+[Blind tests of this page in English and Chinese](evidence/blind.md) · [Explore 31 AI reader observations across eight projects and a synthetic example](evidence/README.md) or compare the [original](examples/first-line/README.md), [first edit](examples/first-line/before.md), [second edit](examples/first-line/after.md) and [follow-up](examples/first-line/follow-up.md). The second round added 1.3% in bytes across the eight projects. Human preference remains untested.
 
 [MIT](LICENSE)
