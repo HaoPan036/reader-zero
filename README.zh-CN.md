@@ -1,71 +1,63 @@
 # Reader Zero · 零号读者
 
-[English](README.md) · [技能原文](skills/reader-zero/SKILL.md) · [试读记录](evidence/README.md)
+[English](README.md) · [试一次](#试一次) · [试读记录](evidence/README.md) · [技能原文](skills/reader-zero/SKILL.md)
 
-给 **Codex 和 Claude Code** 用的 README 写作技能。它可以帮你改稿，也可以请一个没看过源码的读者试用，看看哪一步把人难住了。
+**读者做对了，哪一步是 README 教的，哪一步是他本来就会的？**
 
-如果让你精简这段话，你会删哪句？
+Reader Zero 是给 **Codex 和 Claude Code** 用的 README 编辑技能。独立试读时，另一位助手或真人只看 README 和一道换了输入的题，写下自己会怎么做、预计看到什么。你的编程助手再照着这些步骤实测，找出差异。
 
-> 这个小脚本会把笔记的第一条非空行当成标题。它会找到第一行不为空的文字。那就是它给你的标题。
->
-> 我想让每篇笔记都有标题。后来有一阵子，我有十四篇笔记都叫星期二。
+[一次 ripgrep 试读](evidence/README.md)里，两位 AI 读者都找齐了包含 `v2.0` 的三个文件。一份稿子教了读者用 `-F` 按原文搜索。另一位读者本来就知道写成 `v2\.0` 才能避开 `v2X0`。**命令跑通了，说明里缺的那句话反而更难发现了。**
 
-第一段把一件事说了三遍，删掉后两句。第二段的玩笑值得留。习惯把日期写在标题前面的人，读到「星期二」就知道要出什么事了。
+## 试一次
 
-我们拿[这篇虚构的说明](examples/first-line/README.md)做了三次精简。三位 AI 读者各看一稿，最想留下的都是「星期二」。三位也都能解释，为什么改掉真正的标题，程序的输出却纹丝不动。
-
-## 拿自己的 README 试试
-
-在项目目录里用 Node.js 和 [Skills CLI](https://github.com/vercel-labs/skills) 安装。只用一个客户端的话，保留对应的名字即可。
-
-```sh
-npx skills add HaoPan036/reader-zero --skill reader-zero -a codex claude-code
-```
-
-在这个项目里新开会话，先试一次只读审阅。
+装好 Node.js，在你想审阅的项目目录里，选对应的命令运行。
 
 **Codex**
 
-```text
-$reader-zero 第一次用这个项目的人，照着 README 做会卡在哪一步？给出最小改法，先别改文件。
+```sh
+npx skills add HaoPan036/reader-zero --skill reader-zero -a codex
 ```
 
 **Claude Code**
 
-```text
-/reader-zero 第一次用这个项目的人，照着 README 做会卡在哪一步？给出最小改法，先别改文件。
+```sh
+npx skills add HaoPan036/reader-zero --skill reader-zero -a claude-code
 ```
 
-你会看到原句、可能的误读和建议改法。原稿已经够好时，它会指出哪一句最管用，保留原样。技能说明用中文写成，可以用中文或英文提问。可选的取样脚本只依赖 Python 3 标准库。
+[Skills CLI](https://github.com/vercel-labs/skills) 会把技能装进项目里的 `.agents/skills/`（Codex）或 `.claude/skills/`（Claude Code），并写入 `skills-lock.json`。两端都用就把末尾改成 `-a codex claude-code`。安装会保留原来的 README。
 
-## 为什么还要找一个读者？
-
-看过源码以后，你很难分清一件事究竟是 README 教会你的，还是你自己补上的。
-
-有次试读，我们让读者找齐包含 `v2.0` 的文件。他给的命令完全正确，连只写着 `v2X0` 的文件也排除了。他还说，点号该怎么转义，靠的是自己原有的正则知识。文中没教这一步。
-
-**命令跑通了，说明里缺的那句话反而更难发现了。**
+在这个项目里新开会话。Codex 输入 `$reader-zero`，Claude Code 输入 `/reader-zero`，在同一条消息里接上这段话。
 
 ```text
-$reader-zero 做一次独立读者测试。只给读者看 README，让他换一份输入试试。再对照项目验证他写的步骤。
+做一次独立读者测试。只给新读者看 README 和一道换了输入的题。
+让他先写出步骤和预期结果，再由你对照项目验证。
+找出第一处需要读者自己猜的地方，给出最小改法。先别改文件。
 ```
 
-先看报告写的是**独立试读**还是**自查**。独立试读需要另一位读者或一个单独的 Agent 上下文。报告会交代读者看了什么，把他的预测和评估者实测的结果放在一起，指出哪些步骤靠自己补全。[试读方法](skills/reader-zero/references/reader-test.md)
+只想快速审阅，也可以直接问「第一次来的人可能卡在哪一步？先别改文件」。[技能说明](skills/reader-zero/SKILL.md)用中文写成，中英文都能提问。可选的取样脚本需要 Python 3。
+
+## 只有一个对话窗口，算独立试读吗？
+
+可以在一个窗口里发起。看报告有没有写明**另一个读者只拿到了文稿和题目**，再看他的预测、实测结果和他自己补上的步骤。让已经读过源码的助手扮演新手，只能算自查。
+
+如果报告标明**自查**，可以把允许分享的 README 和题目交给同事，或放进一个没有项目背景的新对话，再把答案带回原会话验证。[试读方法](skills/reader-zero/references/reader-test.md)
+
+## 已经有写 README 的技能了，还用得上吗？
+
+[better-readme](https://github.com/tommy0103/better-readme-skill) 会检查从介绍用途到动手试用的顺序。[PerfectREADME](https://github.com/huazilab/PerfectREADME) 会从一份新下载的代码开始，走通首次使用。示例已经跑通，想知道新人换个输入还能不能做对，就用 Reader Zero。
 
 ## 设计哲学
 
-- **可以一字不改。** 读者已经能判断是否适合自己，也知道怎么动手，就让原稿留下来。有时一段闲话比一段说明更管用。
-- **知道哪里会误导，就改那一处。** 城市数据表写着「一座城市一行」，读者很可能直接数行。同一个地方在数据源里却可能有两条记录。
-- **整篇把人带错了方向，再重写。** 作者为什么选了这条路，读者要为此付出什么代价，写在他做决定的地方。
+**有些话，一字不改最好。** [这个虚构的脚本](examples/first-line/README.md)把笔记的第一条非空行当成标题。作者多说了两句。
 
-想换个角度试写，可以用 `$reader-zero 参考 GitHub Trending 重写首页`。Claude Code 里把开头换成 `/reader-zero`。
+> 我想让每篇笔记都有标题。后来有一阵子，我有十四篇笔记都叫星期二。
 
-## 实测怎么样？
+习惯把日期写在标题前面的人，读到「星期二」就知道要出什么事了。三位 AI 读者各看一稿，最想留下的都是这个玩笑。
 
-有位读者看完开头，记住了「一座城市一行」。补进一个能亲手筛选的例子后，另一位读者能解释为什么直接数行会把柏林的 Köpenick 算两遍。这次修改多用了 353 字节。
+**知道哪一句会误导，就改那一处。** 有位读者看完开头，记住了「一座城市一行」。补进一个能亲手筛选的例子后，另一位读者能解释为什么直接数行会把柏林的 Köpenick 算两遍。这次修改多用了 353 字节。
 
-八个开源项目的第二轮优化稿合计比第一轮**长了 1.3%**。两次明确要求精简时，旧版都删得更多。
+**整篇把人带错了方向，再重写。** 作者为什么选这条路，读者要付出什么代价，写在他做决定的地方。想换个角度试写，可以用 `$reader-zero 参考 GitHub Trending 重写首页`。
 
-[查看 31 份 AI 试读结果](evidence/README.md)，或直接比较[原稿](examples/first-line/README.md)、[第一稿](examples/first-line/before.md)、[第二稿](examples/first-line/after.md)和[复测稿](examples/first-line/follow-up.md)。记录来自开发时的历史稿件，真人偏好仍需另测。
+[查看八个开源项目和一个合成示例的 31 份 AI 试读记录](evidence/README.md)，或直接比较[原稿](examples/first-line/README.md)、[第一稿](examples/first-line/before.md)、[第二稿](examples/first-line/after.md)和[复测稿](examples/first-line/follow-up.md)。八个项目的第二轮优化稿合计长了 1.3%。这些历史试读无法说明真人偏好。
 
 [MIT 许可证](LICENSE)
