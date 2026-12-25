@@ -53,6 +53,18 @@ and tell me what happened.
 
 One sentence next to the example would help. **Use `rg -F 'v2.0'` to search for the exact text, since a dot normally matches any single character.**
 
+## How do I explain why I built this?
+
+The clearest explanation of why you built a project might be buried in a comment on the third draft. Give your agent that sentence.
+
+```text
+$reader-zero What I just said is why I care about this project. Rewrite
+the README around it, then write a long launch post. Draw on things
+that actually happened on the project and are OK to share.
+```
+
+In our [reading trials](evidence/README.md), an AI reader took one row to mean one city. The joke below about fourteen notes called Tuesday came from a writing exercise. It belongs in the example that explains how the script picks a title. We’d be making up a piece of our own history if we said those notes inspired Reader Zero.
+
 ## Found a launch post you like?
 
 Send your agent the link with this request.
