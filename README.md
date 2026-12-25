@@ -53,6 +53,18 @@ and tell me what happened.
 
 One sentence next to the example would help. **Use `rg -F 'v2.0'` to search for the exact text, since a dot normally matches any single character.**
 
+## Found a launch post you like?
+
+Send your agent the link with this request.
+
+```text
+$reader-zero Follow this launch post to the demo and README. What did the
+author have to do by hand before? Now try my project's first example.
+Can a reader see the change my opening promises?
+```
+
+Suppose a reading app promises offline access. Would a demo that ends while you’re still online convince you? Save one article, go offline, then try opening both that article and one you didn’t save.
+
 ## Can I run an independent test in one chat?
 
 Ask your agent to start a subagent without your chat history. Inspect the assignment and reply in [Codex CLI](https://developers.openai.com/codex/subagents/) via `/subagents` or in the [Claude Code subagent transcript](https://code.claude.com/docs/en/sub-agents). If you can’t tell what context the reader inherited, use a fresh reader.
