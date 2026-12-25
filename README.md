@@ -2,9 +2,13 @@
 
 [简体中文](README.zh-CN.md) · [Quick start](#quick-start) · [Reader trials](evidence/README.md) · [Skill](skills/reader-zero/SKILL.md)
 
-**Reader Zero is a skill for Codex and Claude Code that finds the steps your README leaves newcomers to guess.**
+**Reader Zero helps you cut stock phrases from your README and tell readers what your project does in the first few lines.**
 
-Your agent gives a fresh AI reader just the README, with no task or background. It saves the reader’s first impression before asking whether they’d use the project and why.
+It’s a writing skill for Codex and Claude Code. “Manage your notes with ease” could describe dozens of apps. The opening line of [First Line](examples/first-line/README.md) tells you exactly what to expect.
+
+> This is a little script that takes the first nonblank line of a note as its title.
+
+You can also give a fresh AI reader just the opening. Hear what they think the project does, then ask whether they’d use it and why.
 
 [One AI reader skimmed the introduction to a dataset of cities](evidence/README.md) and thought each row was a city. Counting rows would count Köpenick in Berlin twice.
 
@@ -33,20 +37,22 @@ npx skills add HaoPan036/reader-zero --skill reader-zero -a claude-code
 Start a new session in that project. Paste this into Codex. In Claude Code, replace `$reader-zero` with `/reader-zero`.
 
 ```text
-$reader-zero Run an independent reader test. Show the reader’s own words separately
-from your suggestions. Leave my files unchanged.
+$reader-zero Can you tell what my project does from the opening lines of
+the README? Cut the filler and keep my voice. Show me the original and
+your edit side by side. Leave my files unchanged.
 ```
 
 You can ask in English or Chinese. The [instructions](skills/reader-zero/SKILL.md) are in Chinese. Only the optional sampling script needs Python 3.
 
 ## Could a newcomer follow the instructions?
 
-After the first read, try this follow-up. You can also supply your own example.
+Try an independent read. You can also supply your own example.
 
 ```text
-Give the reader a new input. Ask which steps they learned from the README
-and which they already knew. Check the safe steps in a temporary copy
-and tell me what happened.
+$reader-zero Run a blind first read of the full README. Save both answers
+verbatim. Then give the reader a new input. Ask which steps they learned
+from the README and which they already knew. Check the safe steps in
+a temporary copy and tell me what happened.
 ```
 
 [Two AI readers used ripgrep to find `v2.0`](evidence/README.md). Both identified the right three files. One draft taught its reader to use `-F`. The other reader already knew to escape the dot in `v2\.0`. A newcomer searching for `v2.0` could get files containing `v2X0` too.
@@ -99,6 +105,6 @@ If the same agent plays both roles, label the result **self-review**. You can al
 
 **Rewrite** when the page leads people to the wrong task. Show the design trade-off where the reader has to choose. For inspiration, try `$reader-zero Use today's top GitHub Trending README to rethink my opening.`
 
-[Blind tests of this page in English and Chinese](evidence/blind.md) · [Explore 31 AI reader observations across eight projects and a synthetic example](evidence/README.md) or compare the [original](examples/first-line/README.md), [first edit](examples/first-line/before.md), [second edit](examples/first-line/after.md) and [follow-up](examples/first-line/follow-up.md). The second round added 1.3% in bytes across the eight projects. Human preference remains untested.
+[Blind tests of earlier drafts in English and Chinese](evidence/blind.md) · [Explore 31 AI reader observations across eight projects and a synthetic example](evidence/README.md) or compare the [original](examples/first-line/README.md), [first edit](examples/first-line/before.md), [second edit](examples/first-line/after.md) and [follow-up](examples/first-line/follow-up.md). The second round added 1.3% in bytes across the eight projects. Human preference remains untested.
 
 [MIT](LICENSE)

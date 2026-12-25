@@ -2,9 +2,13 @@
 
 [English](README.md) · [试一次](#试一次) · [试读记录](evidence/README.md) · [技能原文](skills/reader-zero/SKILL.md)
 
-**Reader Zero 是给 Codex 和 Claude Code 用的技能，帮你找出 README 里新手只能靠猜的步骤。**
+**Reader Zero 帮你删掉 README 里的套话，用自己的话让人一眼看懂项目能做什么。**
 
-你的助手会另找一个没看过项目的 AI，只给它看 README。先不给任务，听它说看懂了什么。记下原话，再问它愿不愿意用、为什么。
+它是给 Codex 和 Claude Code 用的写作技能。「让笔记管理更轻松」用来介绍哪款笔记软件都行。[First Line](examples/first-line/README.md) 的开头就具体多了。
+
+> First Line 把笔记的第一行非空文字当成标题。
+
+你还可以请一个没看过项目的 AI 试读。先只给它看开头，听听它以为项目能做什么。记下原话，再问它愿不愿意用、为什么。
 
 [有位 AI 读者看完一份城市数据集的介绍](evidence/README.md)，以为一行就是一座城市。照这个理解去数，柏林的 Köpenick 会被算两次。
 
@@ -33,17 +37,19 @@ npx skills add HaoPan036/reader-zero --skill reader-zero -a claude-code
 在这个项目里新开会话。用 Codex 可以直接粘贴下面这段话，用 Claude Code 就把开头的 `$reader-zero` 换成 `/reader-zero`。
 
 ```text
-$reader-zero 做一次独立读者测试。把读者的原话和你的建议分开，先别改文件。
+$reader-zero 帮我看看 README。只读开头，能看出项目是干什么的吗？
+把套话删掉，保留我的口吻。直接给我看修改前后，先别改文件。
 ```
 
 [技能说明](skills/reader-zero/SKILL.md)用中文写成，中英文都能提问。只有可选的取样脚本需要 Python 3。
 
 ## 想知道新手照着做会怎样？
 
-试读结束后，可以接着问。你也可以自己指定要试的例子。
+可以另做一次独立试读。你也可以自己指定要试的例子。
 
 ```text
-换个输入，请读者写下操作步骤。每一步是 README 教的，还是自己本来就会的？
+$reader-zero 找一位新读者试读 README 全文。先把两轮回答原样留好。
+再换个输入，请读者写下操作步骤。每一步是 README 教的，还是自己本来就会的？
 在临时副本里验证安全的步骤，告诉我结果。
 ```
 
@@ -95,6 +101,6 @@ $reader-zero 读这篇发布帖，再顺着链接看演示和 README。作者原
 
 **整篇把人带错了方向，再重写。** 作者为什么选这条路，读者要付出什么代价，写在他做决定的地方。想换个角度试写，可以用 `$reader-zero 参考 GitHub Trending 重写首页`。
 
-[这页的中英文盲测记录](evidence/blind.md) · [查看八个开源项目和一个合成示例的 31 份 AI 试读记录](evidence/README.md)，或直接比较[原稿](examples/first-line/README.md)、[第一稿](examples/first-line/before.md)、[第二稿](examples/first-line/after.md)和[复测稿](examples/first-line/follow-up.md)。八个项目的第二轮优化稿的总字节数增加了 1.3%。这些历史试读无法说明真人偏好。
+[这页早期版本的中英文盲测记录](evidence/blind.md) · [查看八个开源项目和一个合成示例的 31 份 AI 试读记录](evidence/README.md)，或直接比较[原稿](examples/first-line/README.md)、[第一稿](examples/first-line/before.md)、[第二稿](examples/first-line/after.md)和[复测稿](examples/first-line/follow-up.md)。八个项目的第二轮优化稿的总字节数增加了 1.3%。这些历史试读无法说明真人偏好。
 
 [MIT 许可证](LICENSE)

@@ -1,4 +1,4 @@
 interface:
   display_name: "Reader Zero"
-  short_description: "Edit a README and test it with a fresh reader"
-  default_prompt: "Use $reader-zero to review this README, decide how much to change, and explain the edits."
+  short_description: "Cut filler and make a README clear at first glance"
+  default_prompt: "Use $reader-zero to make the purpose of my project clear in the opening lines of the README and cut stock phrases while keeping my voice."

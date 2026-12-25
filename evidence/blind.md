@@ -41,7 +41,7 @@ After seeing the early answers we added a separate check. Four new readers saw s
 
 ## What changed after the comparison
 
-The [English](../README.md) and [Chinese](../README.zh-CN.md) pages kept the second draft’s first sentence. We put the unprompted read first, showed a mistaken assumption about a city dataset and a possible correction, and moved the ripgrep example next to the optional task. We kept earlier replies off the page so they wouldn't cue the next reader.
+The [English](https://github.com/HaoPan036/reader-zero/blob/ba457fda967b060a0017dcc5f680ba1a103f7c77/README.md) and [Chinese](https://github.com/HaoPan036/reader-zero/blob/ba457fda967b060a0017dcc5f680ba1a103f7c77/README.zh-CN.md) pages published after this comparison kept the second draft’s first sentence. We put the unprompted read first, showed a mistaken assumption about a city dataset and a possible correction, and moved the ripgrep example next to the optional task. We kept earlier replies off the page so they wouldn't cue the next reader. Later revisions to the homepage were outside this trial.
 
 Six fresh readers got the same questions. The seven-line readers (95 English, 55 Chinese) both described the order of the two questions. All four full-page readers (76, 23 English and 49, 15 Chinese) described a fresh AI reading the README and distinguished its reaction from the editor’s suggestions. Three mentioned ripgrep and one mentioned the city count. None of the six volunteered that they would use the skill. All six said they would try it when asked.
 
